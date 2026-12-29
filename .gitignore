@@ -1,36 +1,33 @@
-# OS X
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
 .DS_Store
 
-# Jekyll build
-/_site/
-.jekyll-metadata
-#Gemfile.lock
-
-# webstorm
+# jetbrains setting folder
 .idea/
 
-# vscode
-# .devcontainer/
-.vscode/
+# pagefind
+public/pagefind
 
-# others
-*.swp
+# pnpm
+.pnpm-store
 
-# site build
-*.gem
-*.rbc
-.bundle
-.config
-coverage
-InstalledFiles
-lib/bundler/man
-pkg
-rdoc
-spec/reports
-test/tmp
-test/version_tmp
-tmp
-vendor
-Gemfile.lock
-node_modules
-package-lock.json
+# docker compose
+compose.override.yaml

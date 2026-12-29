@@ -9,7 +9,7 @@ tags:
 **최근 트렌드에 맞는 템플릿으로는 AstroPaper를 추천합니다.** 2026년 GitHub Pages 신규 저장소에서 Astro가 Jekyll을 앞질렀고, AstroPaper는 글 중심의 기술 블로그와 잘 맞습니다.
 
 - **2019~2021년:** Jekyll 블로그가 중심이었고 Hugo와 React 포트폴리오가 인기를 얻었습니다.
-- **2022~2025년:** GitHub Pages의 배포 방식이 개방되면서 Astro 템플릿이 자리 잡았습니다.
+- **2022~2025년:** Jekyll 외의 도구로 만든 사이트도 GitHub Actions로 GitHub Pages에 바로 배포할 수 있게 되면서 Astro 템플릿이 자리 잡았습니다.
 - **2026년:** 조사한 네 기술(Jekyll, Hugo, Next.js, Astro) 중 Astro가 신규 저장소 1위가 됐습니다.
 
 ## 연도별 트렌드

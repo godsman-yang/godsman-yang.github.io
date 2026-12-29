@@ -1,0 +1,50 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 380' role='img' font-family='sans-serif' font-size='13'><title>2026년, GitHub Pages 신규 저장소에서 Astro가 Jekyll을 앞질렀다</title><rect width='760' height='380' fill='#fff'/><text x='40' y='28' font-size='17' fill='#222'>2026년, GitHub Pages 신규 저장소에서 Astro가 Jekyll을 앞질렀다</text><text x='40' y='50' fill='#666'>github-pages 태그와 해당 기술 태그를 함께 단 저장소 수(개), 생성 연도별</text><line x1='50' x2='638' y1='340' y2='340' stroke='#aaa'/>
+<text x='50' y='362' text-anchor='middle' fill='#666'>2019</text>
+<text x='134' y='362' text-anchor='middle' fill='#666'>2020</text>
+<text x='218' y='362' text-anchor='middle' fill='#666'>2021</text>
+<text x='302' y='362' text-anchor='middle' fill='#666'>2022</text>
+<text x='386' y='362' text-anchor='middle' fill='#666'>2023</text>
+<text x='470' y='362' text-anchor='middle' fill='#666'>2024</text>
+<text x='554' y='362' text-anchor='middle' fill='#666'>2025</text>
+<text x='638' y='362' text-anchor='middle' fill='#666'>2026</text>
+<polyline fill='none' stroke='#aaa' stroke-width='2' points='50,307.2 134,299.7 218,299.7 302,299.0 386,315.0 470,310.7 554,307.7 638,257.8'/>
+<circle cx='50' cy='307.2' r='4' fill='#aaa'/>
+<circle cx='134' cy='299.7' r='4' fill='#aaa'/>
+<circle cx='218' cy='299.7' r='4' fill='#aaa'/>
+<circle cx='302' cy='299.0' r='4' fill='#aaa'/>
+<circle cx='386' cy='315.0' r='4' fill='#aaa'/>
+<circle cx='470' cy='310.7' r='4' fill='#aaa'/>
+<circle cx='554' cy='307.7' r='4' fill='#aaa'/>
+<circle cx='638' cy='257.8' r='4' fill='#aaa'/>
+<text x='648' y='261.8' fill='#222'>Jekyll 381</text>
+<polyline fill='none' stroke='#aaa' stroke-width='2' points='50,333.1 134,331.2 218,328.6 302,332.0 386,333.3 470,331.8 554,329.2 638,307.2'/>
+<circle cx='50' cy='333.1' r='4' fill='#aaa'/>
+<circle cx='134' cy='331.2' r='4' fill='#aaa'/>
+<circle cx='218' cy='328.6' r='4' fill='#aaa'/>
+<circle cx='302' cy='332.0' r='4' fill='#aaa'/>
+<circle cx='386' cy='333.3' r='4' fill='#aaa'/>
+<circle cx='470' cy='331.8' r='4' fill='#aaa'/>
+<circle cx='554' cy='329.2' r='4' fill='#aaa'/>
+<circle cx='638' cy='307.2' r='4' fill='#aaa'/>
+<text x='648' y='311.2' fill='#222'>Hugo 152</text>
+<polyline fill='none' stroke='#aaa' stroke-width='2' points='50,337.2 134,335.0 218,307.4 302,324.5 386,330.1 470,328.4 554,313.5 638,176.1'/>
+<circle cx='50' cy='337.2' r='4' fill='#aaa'/>
+<circle cx='134' cy='335.0' r='4' fill='#aaa'/>
+<circle cx='218' cy='307.4' r='4' fill='#aaa'/>
+<circle cx='302' cy='324.5' r='4' fill='#aaa'/>
+<circle cx='386' cy='330.1' r='4' fill='#aaa'/>
+<circle cx='470' cy='328.4' r='4' fill='#aaa'/>
+<circle cx='554' cy='313.5' r='4' fill='#aaa'/>
+<circle cx='638' cy='176.1' r='4' fill='#aaa'/>
+<text x='648' y='180.1' fill='#222'>Next.js 760</text>
+<polyline fill='none' stroke='#2a78d6' stroke-width='3' points='50,337.4 134,337.2 218,335.7 302,333.7 386,332.5 470,329.9 554,324.7 638,100.0'/>
+<circle cx='50' cy='337.4' r='4' fill='#2a78d6'/>
+<circle cx='134' cy='337.2' r='4' fill='#2a78d6'/>
+<circle cx='218' cy='335.7' r='4' fill='#2a78d6'/>
+<circle cx='302' cy='333.7' r='4' fill='#2a78d6'/>
+<circle cx='386' cy='332.5' r='4' fill='#2a78d6'/>
+<circle cx='470' cy='329.9' r='4' fill='#2a78d6'/>
+<circle cx='554' cy='324.7' r='4' fill='#2a78d6'/>
+<circle cx='638' cy='100.0' r='4' fill='#2a78d6'/>
+<text x='648' y='104.0' fill='#2a78d6'>Astro 1,113</text>
+</svg>

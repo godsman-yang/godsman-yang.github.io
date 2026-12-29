@@ -1,0 +1,8 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 340' role='img' font-family='sans-serif' font-size='14'><title>이해하려고 쓴 사람은 점수가 높고, 맡긴 사람은 낮았다</title><rect width='760' height='340' fill='#fff'/><text x='40' y='32' font-size='17' fill='#222'>이해하려고 쓴 사람은 점수가 높고, 맡긴 사람은 낮았다</text><text x='40' y='55' fill='#666'>AI 사용 방식별 이해도 시험 평균(%), 괄호 안은 인원</text>
+<text x='240' y='99' text-anchor='end' fill='#222'>코드 생성 후 이해 (2명)</text><rect x='254' y='80' width='344' height='28' fill='#2a78d6'/><text x='606' y='99' fill='#222'>86</text>
+<text x='240' y='139' text-anchor='end' fill='#222'>코드와 설명을 함께 요청 (3명)</text><rect x='254' y='120' width='272' height='28' fill='#2a78d6'/><text x='534' y='139' fill='#222'>68</text>
+<text x='240' y='179' text-anchor='end' fill='#222'>개념만 질문 (7명)</text><rect x='254' y='160' width='260' height='28' fill='#2a78d6'/><text x='522' y='179' fill='#222'>65</text>
+<text x='240' y='219' text-anchor='end' fill='#222'>전부 위임 (4명)</text><rect x='254' y='200' width='156' height='28' fill='#aaa'/><text x='418' y='219' fill='#222'>39</text>
+<text x='240' y='259' text-anchor='end' fill='#222'>점점 의존 (4명)</text><rect x='254' y='240' width='140' height='28' fill='#aaa'/><text x='402' y='259' fill='#222'>35</text>
+<text x='240' y='299' text-anchor='end' fill='#222'>디버깅 반복 위임 (4명)</text><rect x='254' y='280' width='96' height='28' fill='#aaa'/><text x='358' y='299' fill='#222'>24</text>
+</svg>

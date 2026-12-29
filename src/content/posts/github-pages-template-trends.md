@@ -12,6 +12,8 @@ tags:
 - **2022~2025년:** Jekyll 외의 도구로 만든 사이트도 GitHub Actions로 GitHub Pages에 바로 배포할 수 있게 되면서 Astro 템플릿이 자리 잡았습니다.
 - **2026년:** 조사한 네 기술(Jekyll, Hugo, Next.js, Astro) 중 Astro가 신규 저장소 1위가 됐습니다.
 
+**그래서 2026년 12월 29일, 이 홈페이지도 Jekyll 테마 Minimal Mistakes에서 AstroPaper로 변경했습니다.** 기존 글의 주소는 그대로 유지했습니다.
+
 ## 연도별 트렌드
 
 조사한 네 기술 중 2019~2025년에는 Jekyll이 꾸준히 1위였고, 2026년에 Astro가 신규 저장소 1,113개로 Jekyll(381개)을 앞질렀습니다.

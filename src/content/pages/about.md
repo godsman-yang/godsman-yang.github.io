@@ -1,18 +1,30 @@
 ---
 title: "소개"
-description: "godsman과 이 블로그를 소개합니다."
+description: "Veriludo와 이 블로그를 소개합니다."
 ---
 
-안녕하세요, godsman입니다.
+안녕하세요, Veriludo입니다.
 
-network security, cloud service platform, business process management 분야에서 일하고 있습니다.
+> Learn seriously. Play freely. Create endlessly.
+>
+> 진지하게 배우고, 자유롭게 즐기며, 끊임없이 만들어 간다.
 
-이 블로그에서는 프로그래밍, 머신러닝, 그리고 다양한 기술적 주제들에 대한 학습 기록을 공유합니다.
+## 가치관
+
+선수로 살고 싶어서, 선수와 코치의 경계에 삽니다.
+
+잘하면 좋아하게 되고, 좋아하면 잘하게 된다고 생각합니다.
+
+AI와 보안을 중심으로 악기, 축구, 탁구까지 직접 해보고 배운 것을 나눕니다.
 
 ## 관심 분야
 
-- Network Security
-- Cloud Service Platform
-- Business Process Management
-- Python Programming
-- Machine Learning & Deep Learning
+- AI
+- 보안
+- 악기
+- 축구
+- 탁구
+
+## 하는 일
+
+네트워크 보안, 클라우드 서비스 플랫폼, 비즈니스 프로세스 관리 분야에서 일하고 있습니다. 이 블로그에는 프로그래밍과 머신러닝을 비롯한 기술 학습 기록도 공유합니다.

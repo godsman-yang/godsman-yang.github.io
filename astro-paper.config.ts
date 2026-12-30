@@ -3,9 +3,10 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://godsman-yang.github.io/",
-    title: "godsman-yang",
-    description: "Development, Network, Security and Soccer, Table Tennis",
-    author: "godsman",
+    title: "Veriludo",
+    description: 
+      "진지하게 배우고, 자유롭게 즐기며, 끊임없이 만들어 간다. AI와 보안, 악기, 축구, 탁구를 직접 해보고 배운 것을 나눕니다.",
+    author: "veriludo",
     profile: "https://github.com/godsman-yang",
     ogImage: "default-og.png",
     lang: "ko",

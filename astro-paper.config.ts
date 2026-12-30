@@ -30,7 +30,14 @@ export default defineAstroPaperConfig({
     search: "pagefind",
     toc: true,
   },
-  socials: [{ name: "github", url: "https://github.com/godsman-yang" }],
+  socials: [
+    { name: "github", url: "https://github.com/godsman-yang" },
+    {
+      name: "naver",
+      url: "https://blog.naver.com/veriludo",
+      linkTitle: "Veriludo 네이버 블로그",
+    },
+  ],
   shareLinks: [
     { name: "facebook", url: "https://www.facebook.com/sharer.php?u=" },
     { name: "x", url: "https://x.com/intent/post?url=" },

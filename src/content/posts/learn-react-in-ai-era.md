@@ -29,7 +29,7 @@ tags:
 | --- | --- | --- |
 | [코딩 자율학습 리액트 프런트엔드 개발 입문](https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000011890185) (김기수) | **첫 책으로 추천** | 2025년 9월 출간, React 19와 TypeScript 기반 |
 | [전문가를 위한 리액트](https://www.oreilly.com/library/view/-/9791169213318/) (테자스 쿠마르) | 내부 동작 원리 | 2024년 12월 출간, 400쪽 |
-| [모던 리액트 Deep Dive](https://ridibooks.com/books/1160000135) | 옆에 두는 참고서 | 2023년 11월 출간, 952쪽, React 18까지 다룸 |
+| [모던 리액트 Deep Dive](https://ridibooks.com/books/1160000135) (김용찬) | 옆에 두는 참고서 | 2023년 11월 출간, 952쪽, React 18까지 다룸 |
 | [리액트를 다루는 기술 개정판](https://ridibooks.com/books/754026976) (김민준) | 지금 새로 사기에는 비추천 | 오래 사랑받은 책이지만 2019년 출간 |
 
 ### 공식 문서와 플레이그라운드
@@ -47,8 +47,8 @@ tags:
 | --- | --- | --- |
 | [얄코의 가장 쉬운 리액트](https://www.inflearn.com/course/얄코의-리액트-react) | 한국어 | 강의의 무료 파트가 유튜브에 있어 빠르게 훑기 좋음 |
 | [한 입 크기로 잘라 먹는 리액트](https://www.inflearn.com/course/한입-리액트) (이정환) | 한국어 | JavaScript부터 다루는 약 18시간 분량의 인프런 유료 강의 |
-| Web Dev Simplified | 영어 | 개념 하나를 짧게 설명 |
-| Jack Herrington | 영어 | 패턴, TypeScript, 성능 등 중급 이상 주제 |
+| [Web Dev Simplified](https://www.youtube.com/@WebDevSimplified) | 영어 | 개념 하나를 짧게 설명 |
+| [Jack Herrington](https://www.youtube.com/@jherr) | 영어 | 패턴, TypeScript, 성능 등 중급 이상 주제 |
 
 ## AI 시대에 달라진 점
 

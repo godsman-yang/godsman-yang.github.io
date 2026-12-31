@@ -1,0 +1,16 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 400' role='img' font-family='sans-serif' font-size='14'><title>박사는 26년 만에 약 3.5배가 됐고, 갓 학위를 받은 박사 셋 중 하나는 일자리가 없다</title><rect width='760' height='400' fill='#fff'/>
+<g font-size='20' font-weight='bold' fill='#222'><text x='36' y='44'>박사는 26년 만에 약 3.5배가 됐고,</text><text x='36' y='72'>갓 학위를 받은 박사 셋 중 하나는 일자리가 없다</text></g>
+<text x='36' y='124' font-weight='bold' fill='#222'>국내 박사학위 취득자(명)</text><path d='M50 300H350' stroke='#ccc'/><polyline fill='none' stroke='#2a78d6' stroke-width='2' points='68.0,263.4 156.3,238.6 224.9,214.3 274.0,194.2 323.0,170.0'/>
+<circle cx='68.0' cy='263.4' r='4' fill='#2a78d6'/><text x='68.0' y='251.4' text-anchor='middle' font-weight='bold' fill='#222'>5,586</text><text x='68.0' y='320' text-anchor='middle' font-size='12' fill='#666'>1999</text>
+<circle cx='156.3' cy='238.6' r='4' fill='#2a78d6'/><text x='142.3' y='226.6' text-anchor='middle' font-weight='bold' fill='#222'>9,369</text><text x='156.3' y='320' text-anchor='middle' font-size='12' fill='#666'>2008</text>
+<circle cx='224.9' cy='214.3' r='4' fill='#2a78d6'/><text x='206.9' y='202.3' text-anchor='middle' font-weight='bold' fill='#222'>13,077</text><text x='224.9' y='320' text-anchor='middle' font-size='12' fill='#666'>2015</text>
+<circle cx='274.0' cy='194.2' r='4' fill='#2a78d6'/><text x='256.0' y='182.2' text-anchor='middle' font-weight='bold' fill='#222'>16,139</text><text x='274.0' y='320' text-anchor='middle' font-size='12' fill='#666'>2020</text>
+<circle cx='323.0' cy='170.0' r='4' fill='#2a78d6'/><text x='323.0' y='158.0' text-anchor='middle' font-weight='bold' fill='#222'>19,831</text><text x='323.0' y='320' text-anchor='middle' font-size='12' fill='#666'>2025</text>
+<text x='406' y='124' font-weight='bold' fill='#222'>신규 박사 무직 비율(%)</text><path d='M420 300H720' stroke='#ccc'/><polyline fill='none' stroke='#2a78d6' stroke-width='2' points='438.0,220.4 530.7,215.8 553.9,204.8 669.8,203.8 693.0,191.8'/>
+<circle cx='438.0' cy='220.4' r='4' fill='#2a78d6'/><text x='438.0' y='208.4' text-anchor='middle' font-weight='bold' fill='#222'>24.5</text><text x='438.0' y='320' text-anchor='middle' font-size='12' fill='#666'>2014</text>
+<circle cx='530.7' cy='215.8' r='4' fill='#2a78d6'/><text x='518.7' y='203.8' text-anchor='middle' font-weight='bold' fill='#222'>25.9</text><text x='526.7' y='320' text-anchor='middle' font-size='12' fill='#666'>2018</text>
+<circle cx='553.9' cy='204.8' r='4' fill='#2a78d6'/><text x='551.9' y='192.8' text-anchor='middle' font-weight='bold' fill='#222'>29.3</text><text x='557.9' y='320' text-anchor='middle' font-size='12' fill='#666'>’19</text>
+<circle cx='669.8' cy='203.8' r='4' fill='#2a78d6'/><text x='657.8' y='191.8' text-anchor='middle' font-weight='bold' fill='#222'>29.6</text><text x='665.8' y='320' text-anchor='middle' font-size='12' fill='#666'>2024</text>
+<circle cx='693.0' cy='191.8' r='4' fill='#2a78d6'/><text x='693.0' y='179.8' text-anchor='middle' font-weight='bold' fill='#222'>33.3</text><text x='699.0' y='320' text-anchor='middle' font-size='12' fill='#666'>’25</text>
+<path d='M36 344H724' stroke='#ddd'/><g font-size='12' fill='#666'><text x='36' y='366'>자료: 한국교육개발원 교육통계(e-나라지표, 한국대학신문), 한국직업능력연구원 신규박사 조사(경향신문, 아시아경제).</text><text x='36' y='384'>공개 보도로 확인한 연도만 표시. 무직은 실업자와 비경제활동인구의 합.</text></g>
+</svg>

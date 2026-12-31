@@ -11,7 +11,7 @@ tags:
 
 전문 기관의 가이드를 따르는 것이 최선이지만 막상 따르기는 어렵다. 게다가 가이드는 이미 바뀌었는데 화면은 그대로인 곳이 많다. 그래서 가이드가 어떻게 바뀌었고 근거는 무엇인지 찾아봤다. 이 글에서 암호는 로그인할 때 쓰는 비밀번호를 뜻한다.
 
-**결론부터 쓰면, 암호는 조합보다 길이다.** 길게 만들고, 서비스마다 다르게 쓰고, 유출됐을 때 바꾼다. 특수문자를 강제하거나 정해진 날짜마다 바꾸게 할 이유는 없다.
+**결론부터 쓰면, 암호는 조합보다 길이다.** 길게 만들고, 서비스마다 다르게 쓰고, 유출됐을 때 바꾼다. 서비스는 빠르게 대입하지 못하도록 재시도를 제한한다. 특수문자를 강제하거나 정해진 날짜마다 바꾸게 할 이유는 없다.
 
 ## 빠진 것은 조합 규칙이고, 길이는 늘었다
 
@@ -74,6 +74,51 @@ tags:
 
 소문자만 쓴 15자는 네 종류를 섞은 8자보다 경우의 수가 약 290만 배 많다. 물론 같은 단어를 이어 붙이거나 이미 유출된 암호라면 이 계산은 의미가 없다.
 
+## 빠른 대입을 막으면 조합은 힘을 잃는다
+
+조합을 권한 이유는 무작위 대입 공격(브루트포스)을 막기 위해서였다. 그렇다면 거꾸로 물을 수 있다. 빠르게 대입하지 못하게 하면 조합이 필요할까?
+
+아이폰이 좋은 예다. 암호를 틀릴수록 [기다리는 시간이 길어진다](https://support.apple.com/guide/security/sec20230a10d/web). 네 번째에 1분, 다섯 번째에 5분, 아홉 번째에는 8시간이다. 열 번을 틀리면 컴퓨터에 연결할 때까지 잠기고, 설정에 따라 데이터를 지운다. 숫자 여섯 자리는 100만 가지뿐이지만 열 번밖에 시도하지 못하면 무작위 암호를 맞힐 확률은 10만분의 1이다. 생일이나 `123456`처럼 뻔한 암호가 아니라면 말이다.
+
+### 아이폰이 처음은 아니다
+
+찾아보니 이 생각은 아이폰보다 30년 넘게 앞섰다.
+
+| 연도 | 누가 | 무엇을 했나 |
+| --- | --- | --- |
+| 1974년 이전 | [BBN의 TENEX 운영체제](https://www.sjoerdlangkemper.nl/2016/11/01/tenex-password-bug/) | 암호가 틀리면 3초 뒤에 응답 |
+| 1985 | [미국 국방부 암호 지침](https://irp.fas.org/nsa/rainbow/std002.htm) | 로그인 시도를 1초~1분에 한 번으로 제한하도록 권고 |
+| 1992 | [브루스 맥네어의 특허](https://uspto.report/patent/grant/5559505) 최초 출원 (권리자 루슨트) | 암호를 틀릴수록 다음 시도까지 기다리는 시간을 늘림 |
+| 1995 | [마이크로소프트 특허](https://patents.google.com/patent/US5594227) 출원 | IC 카드에서 틀린 횟수에 따라 2배씩 늘어나는 대기 시간 |
+| 2006 | [레드햇 특허](https://patents.justia.com/patent/8806219) 출원 | 보안 토큰 로그인에 실패할수록 길어지는 대기 시간 |
+
+내가 확인한 가장 이른 사례는 TENEX다. 더 앞선 것이 있을 수도 있다. 틀릴수록 더 오래 기다리게 하는 아이폰식 대기는 1992년 특허에 이미 나온다. 1990년대 특허 두 건은 출원한 지 30년이 지나 만료됐다. 애플이 이 방식 자체를 특허로 가졌다는 자료는 찾지 못했다.
+
+아이폰에서 정말 대단한 점은 따로 있다. 암호를 **기기마다 다른 하드웨어 키와 묶어서**, 데이터를 다른 컴퓨터로 옮겨 빠르게 대입할 수 없게 했다. 대기 시간은 보안 칩이 지키므로 재시동해도 사라지지 않는다. 그래서 반드시 그 기기에서, 정해진 속도로만 시도해야 한다.
+
+### 재시도 제한이 통하지 않는 곳이 있다
+
+웹 서비스는 아이폰과 다르다. 공격은 두 갈래로 나뉜다.
+
+- **로그인 화면에 대입하는 공격:** 재시도 제한이 가장 잘 듣는다. NIST도 [이런 공격은 시도 속도를 제한해 막을 수 있다](https://pages.nist.gov/800-63-4/sp800-63b/passwords)고 설명한다.
+- **유출된 해시에 대입하는 공격:** 서버의 암호 저장소가 통째로 유출되면 공격자는 자기 컴퓨터에서 대입한다. 로그인 화면을 거치지 않으니 재시도 제한이 없다. 이때는 암호의 길이와 느린 해시가 버텨 준다.
+
+앞에서 본 1조 번의 추측과 132년이라는 계산은 두 번째 경우다. 그래서 **재시도 제한은 특수문자를 없앨 근거가 되지만, 길이까지 없앨 근거는 되지 않는다.**
+
+### 남의 계정을 일부러 잠그면 어떻게 할까
+
+재시도 제한에는 부작용이 있다. 아이디만 알면 누구나 일부러 틀려서 남의 계정을 잠글 수 있다. 아이폰은 기기를 손에 쥐어야 시도할 수 있지만, 웹 로그인은 지구 반대편에서도 할 수 있다. 보안 장치가 서비스 거부 공격의 도구가 되는 셈이다.
+
+핵심은 **계정을 잠그지 말고 의심스러운 시도를 잠그는 것**이다.
+
+1. **익숙한 기기와 낯선 기기를 따로 센다.** 마이크로소프트 Entra는 [익숙한 위치와 낯선 위치의 실패 횟수를 따로 관리](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout)한다. OWASP는 로그인에 성공한 기기에 쿠키를 심어 [따로 세는 방법](https://community.owasp.org/Slow_Down_Online_Guessing_Attacks_with_Device_Cookies)을 소개한다. 공격자가 낯선 기기에서 아무리 틀려도 주인은 쓰던 기기로 들어온다.
+2. **영구 잠금 대신 점점 길게 기다리게 한다.** NIST는 [30초에서 1시간까지 늘리는 방식](https://pages.nist.gov/800-63-4/sp800-63b/authenticators)을 예로 든다. 봇인지 확인하는 절차와 접속 위치 같은 위험 신호도 함께 쓴다.
+3. **같은 오답은 한 번만 센다.** 예전 암호가 저장된 앱이 계속 접속을 시도해도 주인이 잠기지 않는다. Entra와 아이폰이 모두 이렇게 한다.
+4. **잠겨도 들어올 문을 남긴다.** OWASP는 계정이 잠긴 동안에도 [암호 찾기로 로그인할 수 있게](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) 하라고 권한다.
+5. **암호가 없는 길을 둔다.** 패스키는 암호 실패 횟수와 따로 관리할 수 있다. 암호 로그인이 막혀도 주인은 패스키로 들어온다.
+
+그래도 빈틈은 남는다. 주인이 새 휴대폰으로 처음 접속하는 순간에는 공격자와 똑같이 낯선 기기다. 그래서 4번과 5번이 필요하다.
+
 ## 정기 변경은 다음 암호를 알려 준다
 
 정기 변경은 훔친 암호를 쓸 수 있는 기간을 줄이자는 생각이었다. 문제는 사람이 새 암호를 만들지 않고 이전 암호를 고친다는 데 있다.
@@ -123,7 +168,7 @@ NIST 4차 개정판을 뼈대로 하고, 앞의 연구와 사고를 반영해 �
 | **변경** | 유출이 확인되거나 의심될 때 바로 변경 | 90일마다 변경 |
 | **이전 암호** | 유출된 암호와 그 변형을 차단 | 이력 검사를 정기 변경의 근거로 삼기 |
 | **입력** | 붙여넣기, 암호 관리자, 입력한 암호 보기 허용 | 붙여넣기 막기, 암호 힌트와 보안 질문 |
-| **로그인 시도** | 계정별 실패 제한에 더해 IP와 기기 단위의 대량 시도를 탐지 | 계정별 실패 횟수만 세기 |
+| **재시도** | 틀릴수록 오래 기다리게 하고, 익숙한 기기는 따로 세기. 여러 계정에 걸친 대량 시도도 탐지 | 몇 번 틀리면 계정을 영구히 잠그기 |
 | **저장** | 솔트와 [Argon2id](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) 같은 느린 해시 | 평문, 빠른 해시, 복호화할 수 있는 암호화 |
 | **대안** | 다중 인증과 패스키 제공 | 암호 하나에 모든 것을 맡기기 |
 
@@ -177,7 +222,7 @@ NIST는 [암호가 피싱을 막지 못한다](https://pages.nist.gov/800-63-4/s
 
 ## 출처
 
-2026년 12월 31일에 확인했다. KISA 안내서 2019년 개정판, 2025년 개정 전자금융감독규정, ISMS-P 해설은 원문을 열지 못해 이를 소개한 글을 참고했다. PCI DSS와 Irregular의 실험도 이를 소개한 글과 기사를 참고했다. 규정을 적용할 때는 원문을 확인해야 한다.
+2026년 12월 31일과 2027년 1월 1일에 확인했다. KISA 안내서 2019년 개정판, 2025년 개정 전자금융감독규정, ISMS-P 해설은 원문을 열지 못해 이를 소개한 글을 참고했다. PCI DSS와 Irregular의 실험도 이를 소개한 글과 기사를 참고했다. 규정을 적용할 때는 원문을 확인해야 한다.
 
 ### 가이드와 규정
 
@@ -187,6 +232,14 @@ NIST는 [암호가 피싱을 막지 못한다](https://pages.nist.gov/800-63-4/s
 - [마이크로소프트 윈도 10 1903 보안 기준](https://learn.microsoft.com/en-us/archive/blogs/secguide/security-baseline-final-for-windows-10-v1903-and-windows-server-v1903), [OWASP 암호 저장 안내](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
 - KISA 안내서: [ZDNet Korea, 2018](https://zdnet.co.kr/view/?no=20181106144404), [슬로우뉴스, 2025](https://slownews.kr/141382)
 - [개인정보의 안전성 확보조치 기준 안내서](https://business.cch.com/CybersecurityPrivacy/KoreanGuidetotheStandardsforEnsuringtheSafetyofPersonalInformationOctober2024.pdf) (개인정보보호위원회, 2024년 10월)
+
+### 재시도 제한
+
+- [애플 플랫폼 보안: 암호](https://support.apple.com/guide/security/sec20230a10d/web), [Microsoft Entra 스마트 잠금](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout)
+- OWASP: [인증 안내](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [기기 쿠키](https://community.owasp.org/Slow_Down_Online_Guessing_Attacks_with_Device_Cookies)
+- TENEX: [암호 추측 버그](https://www.sjoerdlangkemper.nl/2016/11/01/tenex-password-bug/), [Hints for Computer System Design](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/acrobat-17.pdf) (Lampson, 1983)
+- [미국 국방부 암호 관리 지침 CSC-STD-002-85](https://irp.fas.org/nsa/rainbow/std002.htm) (1985)
+- 특허: [US5559505](https://uspto.report/patent/grant/5559505), [US5594227](https://patents.google.com/patent/US5594227), [US8806219](https://patents.justia.com/patent/8806219)
 
 ### 연구와 조사
 

@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 370' role='img' font-family='sans-serif' font-size='14'><title>합성 데이터만으로는 부족했다. 실제 음악을 더하자 채보 정확도가 34.5에서 54.4로 올랐다</title><rect width='760' height='370' fill='#fff'/>
+<g font-size='20' font-weight='bold' fill='#222'><text x='36' y='44'>합성 데이터만으로는 부족했다.</text><text x='36' y='72'>실제 음악을 더하자 채보 정확도가 34.5에서 54.4로 올랐다</text></g>
+<text x='36' y='100' font-size='13' fill='#666'>여러 악기가 섞인 실제 음악 372곡에서 음 시작점(onset)을 맞힌 F1 점수, 100점 만점</text>
+<g font-weight='bold' fill='#222'><text x='36' y='138'>YourMT3+</text><text x='36' y='184'>MuScriptor 1단계</text><text x='36' y='230'>MuScriptor 2단계</text><text x='36' y='276'>MuScriptor 3단계</text></g>
+<g font-size='12' fill='#666'><text x='36' y='155'>기존 공개 모델</text><text x='36' y='201'>합성 데이터만 학습</text><text x='36' y='247'>실제 음악 추가</text><text x='36' y='293'>강화학습 추가</text></g>
+<g fill='#aaa'><rect x='240' y='129' width='162.5' height='22'/><rect x='240' y='175' width='172.5' height='22'/><rect x='240' y='221' width='272' height='22' fill='#2a78d6'/><rect x='240' y='267' width='302' height='22'/></g>
+<path d='M240 118V300' stroke='#ccc'/>
+<g font-weight='bold' fill='#222'><text x='412' y='145'>32.5</text><text x='422' y='191'>34.5</text><text x='521' y='237'>54.4</text><text x='551' y='283'>60.4</text></g>
+<path d='M36 320H724' stroke='#ddd'/><text x='36' y='344' font-size='12' fill='#666'>자료: Rouard 외, MuScriptor (arXiv:2607.08168, ISMIR 2026) 표 1. 단계별로 더 높은 설정값을 표시.</text>
+</svg>

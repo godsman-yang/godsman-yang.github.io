@@ -19,7 +19,7 @@ tags:
 
 | 항목 | 2017년 3차 개정판 | 2025년 4차 개정판 |
 | --- | --- | --- |
-| **최소 길이** | 8자 | 암호만으로 로그인하면 **15자**, 다중 인증과 함께 쓰면 8자 |
+| **최소 길이** | 8자 | 암호만으로 로그인하면 **15자**, 다중 인증(MFA)과 함께 쓰면 8자 |
 | **문자 조합 강제** | 하지 않는 것이 좋다 (SHOULD NOT) | **금지** (SHALL NOT) |
 | **정기 변경 강제** | 하지 않는 것이 좋다 (SHOULD NOT) | **금지** (SHALL NOT) |
 | **유출됐을 때** | 변경시킨다 | 변경시킨다 |
@@ -144,6 +144,44 @@ NIST 4차 개정판의 암호 항목에는 이력 검사 요구가 없다. 정�
 
 국내에서도 큰 사고가 있었다. GS리테일은 2024년 6월부터 2025년 2월까지 이 공격으로 [약 166만 명의 개인정보가 유출돼 과징금 128억 3,600만 원](https://zdnet.co.kr/view/?no=20260831091556)을 부과받았다. 개인정보보호위원회가 지적한 것은 이용자의 암호 습관이 아니었다. 같은 IP에서 짧은 시간에 대량 로그인이 일어나는데도 탐지하고 차단하지 못한 서비스의 책임이었다.
 
+## 잘 만든 암호도 막지 못해서 MFA와 패스키가 나왔다
+
+지금까지의 대책을 다 지켜도 남는 문제가 있다. 암호는 **아는 사람이면 누구나 쓸 수 있는 비밀**이다. 다른 곳에서 유출되거나 가짜 화면에 입력하는 순간, 서버는 주인과 공격자를 구별하지 못한다. 길이도 재시도 제한도 한 번에 맞는 암호를 넣는 공격자는 막지 못한다.
+
+### MFA: 암호를 알아도 들어오지 못하게
+
+다중 인증(MFA)은 아는 것에 가진 것이나 신체 정보를 더한다. 암호를 알아내도 그것만으로는 로그인할 수 없다. 마이크로소프트가 의심스러운 활동이 있었던 Azure AD 계정을 분석했더니, MFA는 [계정 탈취 위험을 99.22% 줄였다](https://arxiv.org/abs/2305.00945). 암호가 이미 유출된 경우에도 98.56%를 줄였다. 크리덴셜 스터핑에 특히 유용한 이유다.
+
+하지만 MFA라고 다 같지는 않다. 구글의 [2019년 연구](https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html)에서 방식별 차이가 드러났다.
+
+| 추가 인증 | 자동화된 봇 | 대량 피싱 | 특정인을 노린 공격 |
+| --- | --- | --- | --- |
+| 문자 인증번호 | 100% 차단 | 96% 차단 | 76% 차단 |
+| 휴대폰 알림 승인 | 100% 차단 | 99% 차단 | 90% 차단 |
+| 보안 키 | 수치 없음 | 수치 없음 | 보안 키만 쓴 이용자 중 피해자 없음 |
+
+문자로 받은 인증번호도 결국 사람이 옮겨 적는 비밀이기 때문이다. 가짜 화면이 암호와 인증번호를 받아 곧바로 진짜 사이트에 넣으면 뚫린다.
+
+2022년 Cloudflare가 이 공격을 받았다. [직원 3명이 가짜 화면에 암호를 입력했지만](https://blog.cloudflare.com/2022-07-sms-phishing-attacks) 침입은 실패했다. 모든 직원이 진짜 사이트의 주소를 확인하고서야 동작하는 보안 키를 쓰고 있었기 때문이다. 직원은 속았지만 보안 키는 속지 않았다.
+
+### 패스키: 훔칠 비밀을 없애기
+
+보안 키는 안전하지만 따로 사서 들고 다녀야 한다. 이 원리를 누구나 가진 휴대폰과 컴퓨터로 옮긴 것이 패스키다. 2022년 5월 애플, 구글, 마이크로소프트가 [지원을 함께 넓히기로](https://www.apple.com/newsroom/2022/05/apple-google-and-microsoft-commit-to-expanded-support-for-fido-standard/) 하면서 빠르게 퍼졌다. 이들은 암호에만 의존하는 인증을 웹의 가장 큰 보안 문제 중 하나로 꼽았다.
+
+기기는 서비스마다 열쇠 한 쌍을 만든다. [개인 키는 이용자 쪽에 남고 서버에는 공개 키만](https://support.apple.com/en-us/102195) 저장한다. 로그인할 때는 지문이나 얼굴, 기기 암호로 잠금을 풀면 기기가 대신 서명한다. 이 글에서 다룬 문제가 여기서 한꺼번에 풀린다.
+
+| 문제 | 암호 | 암호 + 인증번호 | 패스키 |
+| --- | --- | --- | --- |
+| **무작위 대입** | 길이와 재시도 제한에 의존 | 대부분 막음 | 추측할 암호가 없음 |
+| **다른 서비스의 유출** | 재사용하면 뚫림 | 대부분 막음 | 서비스마다 열쇠가 다름 |
+| **서버 유출** | 해시를 대입해 풀 수 있음 | 암호는 여전히 풀릴 수 있음 | 공개 키만으로는 로그인할 수 없음 |
+| **가짜 사이트** | 막지 못함 | 실시간으로 중계하면 뚫림 | 주소가 다르면 동작하지 않음 |
+| **외우기와 바꾸기** | 이용자의 몫 | 이용자의 몫에 한 단계 추가 | 필요 없음 |
+
+안전하면서 편하기까지 하다는 점이 중요하다. 보안은 대개 불편을 더하는데 패스키는 반대다. FIDO 얼라이언스의 [2026년 10월 조사](https://fidoalliance.org/passkey-index-2026/)에서 로그인 성공률은 패스키가 93%, 기존 MFA가 78%였고, 로그인 시간은 평균 27초 짧았다. 전체 로그인 성공의 36%가 이미 패스키였다. 패스키를 보급하는 단체의 조사라는 점은 감안해야 한다.
+
+그래서 순서는 이렇게 정리할 수 있다. **패스키를 먼저 제공하고, 어렵다면 암호에 MFA를 더하고, 암호만 쓰는 것은 마지막 선택이다.** 물론 패스키에도 약점은 있다. 기기를 잃어버렸을 때의 복구와 남겨 둔 암호 로그인이다. 이 문제는 뒤에서 다시 다룬다.
+
 ## 그런데 왜 아직도 특수문자를 요구할까
 
 2022년 프린스턴대 연구진이 인기 웹사이트 120곳을 조사했더니 [모범 사례를 모두 따른 곳은 13%](https://www.usenix.org/conference/soups2022/presentation/lee)였다. 45%는 여전히 특정 문자 종류를 요구했고, 75%는 가장 흔한 암호조차 막지 않았다.
@@ -170,13 +208,13 @@ NIST 4차 개정판을 뼈대로 하고, 앞의 연구와 사고를 반영해 �
 | **입력** | 붙여넣기, 암호 관리자, 입력한 암호 보기 허용 | 붙여넣기 막기, 암호 힌트와 보안 질문 |
 | **재시도** | 틀릴수록 오래 기다리게 하고, 익숙한 기기는 따로 세기. 여러 계정에 걸친 대량 시도도 탐지 | 몇 번 틀리면 계정을 영구히 잠그기 |
 | **저장** | 솔트와 [Argon2id](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) 같은 느린 해시 | 평문, 빠른 해시, 복호화할 수 있는 암호화 |
-| **대안** | 다중 인증과 패스키 제공 | 암호 하나에 모든 것을 맡기기 |
+| **대안** | 패스키를 먼저 권하고, 암호에는 MFA를 더하기 | 암호 하나에 모든 것을 맡기기 |
 
 개발할 때 놓치기 쉬운 것도 있다. 기존 시스템에 많이 쓰인 bcrypt는 보통 72바이트까지만 처리한다. UTF-8에서 한글은 한 글자가 3바이트라 24자면 한도에 닿는다. 긴 암호와 한글을 허용하려면 저장 방식부터 확인해야 한다.
 
 PCI DSS처럼 지켜야 할 기준이 따로 있다면 그 기준이 먼저다. 그래도 최소한만 맞추고 나머지는 길이, 차단 목록, 다중 인증으로 채울 수 있다.
 
-이용자라면 세 가지만 기억하면 된다. **암호 관리자로 서비스마다 다른 긴 암호를 만든다. 직접 외울 암호는 관련 없는 단어를 여러 개 이어 길게 만든다. 유출 소식을 들으면 그때 바꾼다.**
+이용자라면 네 가지만 기억하면 된다. **패스키나 MFA를 켤 수 있으면 켠다. 암호 관리자로 서비스마다 다른 긴 암호를 만든다. 직접 외울 암호는 관련 없는 단어를 여러 개 이어 길게 만든다. 유출 소식을 들으면 그때 바꾼다.**
 
 ## AI 시대에 고민해야 할 포인트
 
@@ -206,9 +244,7 @@ Anthropic의 [2026년 9월 위협 보고서](https://www.anthropic.com/threat-in
 
 ### 4. 암호를 없애도 뒷문은 남는다
 
-NIST는 [암호가 피싱을 막지 못한다](https://pages.nist.gov/800-63-4/sp800-63b/authenticators)고 분명히 적었다. 가짜 로그인 화면에 직접 입력하면 길이도 조합도 소용없다. AI가 그럴듯한 가짜를 싸게 만들수록 이 약점은 커진다.
-
-패스키는 진짜 사이트에서만 동작해 이 문제를 줄인다. FIDO 얼라이언스는 2026년 5월 기준 [50억 개](https://fidoalliance.org/fido-alliance-reports-accelerating-global-passkey-adoption-on-world-passkey-day-2026/)가 쓰이는 것으로 추정했다. 10월 조사에서는 조사 대상 서비스의 [로그인 성공 가운데 36%](https://fidoalliance.org/passkey-index-2026/)가 패스키였다.
+AI가 그럴듯한 가짜 화면과 메시지를 싸게 만들수록 피싱에 약한 암호의 한계는 커진다. NIST도 [암호와 일회용 인증번호는 피싱을 막지 못한다](https://pages.nist.gov/800-63-4/sp800-63b/authenticators)고 분명히 적었다. 패스키가 [50억 개](https://fidoalliance.org/fido-alliance-reports-accelerating-global-passkey-adoption-on-world-passkey-day-2026/)까지 늘어난 것은 반가운 일이다.
 
 하지만 패스키를 넣고 암호 로그인을 그대로 두면 공격자는 약한 쪽으로 간다. [문자 인증으로 되돌리게 하거나 계정 복구 절차를 노리는 공격](https://thehackernews.com/2025/10/how-attackers-bypass-synced-passkeys.html)이 이미 알려져 있다.
 
@@ -240,6 +276,13 @@ NIST는 [암호가 피싱을 막지 못한다](https://pages.nist.gov/800-63-4/s
 - TENEX: [암호 추측 버그](https://www.sjoerdlangkemper.nl/2016/11/01/tenex-password-bug/), [Hints for Computer System Design](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/acrobat-17.pdf) (Lampson, 1983)
 - [미국 국방부 암호 관리 지침 CSC-STD-002-85](https://irp.fas.org/nsa/rainbow/std002.htm) (1985)
 - 특허: [US5559505](https://uspto.report/patent/grant/5559505), [US5594227](https://patents.google.com/patent/US5594227), [US8806219](https://patents.justia.com/patent/8806219)
+
+### MFA와 패스키
+
+- [How effective is multifactor authentication at deterring cyberattacks?](https://arxiv.org/abs/2305.00945) (Microsoft, 2023), [구글의 계정 탈취 방지 연구](https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html) (2019)
+- [Cloudflare의 피싱 공격 분석](https://blog.cloudflare.com/2022-07-sms-phishing-attacks) (2022)
+- [애플, 구글, 마이크로소프트의 공동 발표](https://www.apple.com/newsroom/2022/05/apple-google-and-microsoft-commit-to-expanded-support-for-fido-standard/) (2022), [애플의 패스키 보안 설명](https://support.apple.com/en-us/102195)
+- FIDO 얼라이언스: [Passkey Index 2026](https://fidoalliance.org/passkey-index-2026/), [2026년 패스키 현황](https://fidoalliance.org/fido-alliance-reports-accelerating-global-passkey-adoption-on-world-passkey-day-2026/)
 
 ### 연구와 조사
 
